@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4efe7">
+  <meta name="theme-color" content="#eceee9">
   <title>Contact — Babacar Djitte</title>
-  <meta name="description" content="Contacter Babacar Djitte pour une alternance en informatique : e-mail, LinkedIn, CV.">
+  <meta name="description" content="Contacter Babacar Djitte pour une alternance : e-mail, LinkedIn et CV.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Babacar Djitte — Portfolio">
   <meta property="og:title" content="Contact — Babacar Djitte">
-  <meta property="og:description" content="Une alternance à proposer ? Parlons-en.">
+  <meta property="og:description" content="Parlons de votre alternance.">
   <meta property="og:url" content="https://babacardjitte38-cyber.github.io/contact.html">
   <meta property="og:image" content="https://babacardjitte38-cyber.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -19,80 +19,73 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-  <div class="progress" aria-hidden="true"></div>
-
+<body class="w-k">
+  <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="nav">
     <div class="nav-inner wrap">
       <a href="index.html" class="brand">
-        <span class="brand-mark">B<em>D</em></span>
+        <span class="brand-mark" aria-hidden="true">BD</span>
         <span class="brand-name">Babacar Djitte</span>
       </a>
       <nav class="nav-links" id="menu" aria-label="Navigation principale">
-        <a href="apropos.html"><sup>01</sup>À propos</a>
-        <a href="competences.html"><sup>02</sup>Compétences</a>
-        <a href="parcours.html"><sup>03</sup>Parcours</a>
-        <a href="projets.html"><sup>04</sup>Projets</a>
+        <a href="apropos.html" class="w-a">À propos</a>
+        <a href="competences.html" class="w-c">Compétences</a>
+        <a href="parcours.html" class="w-p">Parcours</a>
+        <a href="projets.html" class="w-r">Projets</a>
         <a href="contact.html" class="nav-cta" aria-current="page">Me contacter</a>
       </nav>
       <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
     <section class="page-hero wrap">
-      <span class="page-num" aria-hidden="true">05</span>
-      <p class="badge"><span class="dot"></span>Disponible pour une alternance</p>
-      <h1 class="display">Parlons de <em>votre alternance.</em></h1>
+      <div class="wire" aria-hidden="true"></div>
+      <p class="page-where"><span class="status"><span class="led" aria-hidden="true"></span>Disponible pour une alternance</span></p>
+      <h1 class="display">Parlons de votre alternance.</h1>
       <p class="lede">Une question, une opportunité, un projet ? Écrivez-moi, je réponds rapidement.</p>
-      <a class="mail-big" href="mailto:djittebabacar@yahoo.com">djittebabacar@yahoo.com <i>↗</i></a>
+      <a class="mail-big" href="mailto:djittebabacar@yahoo.com">djittebabacar@yahoo.com</a>
     </section>
 
     <section class="wrap">
-      <div class="contact-grid reveal">
+      <div class="contact-grid">
         <a class="contact-item" href="https://www.linkedin.com/in/babacar-djitte-8b0a7b388/" target="_blank" rel="noopener">
-          <span class="kicker">Réseau</span>
-          <b>LinkedIn <i>↗</i></b>
-          <small>Babacar Djitte</small>
+          <span>Réseau</span><b>LinkedIn</b><small>Babacar Djitte</small>
         </a>
         <a class="contact-item" href="cv.pdf" download="CV_Babacar_Djitte.pdf">
-          <span class="kicker">Document</span>
-          <b>Mon CV <i>↓</i></b>
-          <small>PDF · 1 page</small>
+          <span>Document</span><b>Télécharger mon CV</b><small>PDF, 1 page</small>
         </a>
         <div class="contact-item">
-          <span class="kicker">Localisation</span>
-          <b>Paris</b>
-          <small>Île-de-France, France</small>
+          <span>Localisation</span><b>Paris</b><small>Île-de-France</small>
         </div>
       </div>
 
-      <div class="qr-band reveal" data-d="1">
+      <div class="qr-band">
         <div>
-          <p class="kicker">À scanner</p>
-          <h2>Gardez mon portfolio <em>sous la main.</em></h2>
+          <h2>Gardez mon portfolio sous la main.</h2>
           <p>Scannez avec l'appareil photo de votre téléphone.</p>
         </div>
         <figure>
           <img src="qr-portfolio.png" alt="QR code vers le portfolio de Babacar Djitte" width="150" height="190" loading="lazy">
-          <figcaption><a href="qr-portfolio.png" download>Portfolio ↓</a></figcaption>
+          <figcaption><a class="u" href="qr-portfolio.png" download>Portfolio</a></figcaption>
         </figure>
         <figure>
           <img src="qr-cv.png" alt="QR code vers le CV de Babacar Djitte" width="150" height="190" loading="lazy">
-          <figcaption><a href="qr-cv.png" download>CV ↓</a></figcaption>
+          <figcaption><a class="u" href="qr-cv.png" download>CV</a></figcaption>
         </figure>
       </div>
+      <div style="height: clamp(56px, 8vw, 96px)"></div>
     </section>
   </main>
 
-  <footer class="footer" style="margin-top: clamp(3rem, 7vw, 6rem)">
+  <footer class="footer">
     <div class="wrap">
-      <p>© <span id="year"></span> Babacar Djitte — Paris, France</p>
-      <nav aria-label="Liens"><a class="u" href="index.html">Accueil</a><a class="u" href="projets.html">Projets</a><a class="u" href="#" data-top>Haut de page ↑</a></nav>
+      <p>© <span id="year"></span> Babacar Djitte, Paris</p>
+      <nav aria-label="Liens"><a class="u" href="https://www.linkedin.com/in/babacar-djitte-8b0a7b388/" target="_blank" rel="noopener">LinkedIn</a><a class="u" href="cv.pdf" download="CV_Babacar_Djitte.pdf">CV (PDF)</a><a class="u" href="#" data-top>Haut de page</a></nav>
     </div>
   </footer>
   <script src="script.js"></script>
