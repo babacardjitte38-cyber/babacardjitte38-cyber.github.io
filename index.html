@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#16183a">
+  <meta name="theme-color" content="#e6dfd3">
   <title>Babacar Djitte — Portfolio</title>
   <meta name="description" content="Portfolio de Babacar Djitte, étudiant en Bachelor Sciences du Système Numérique à Paris : systèmes &amp; réseaux, développement, IA. À la recherche d'une alternance.">
   <meta property="og:type" content="website">
@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -43,50 +43,78 @@
   </header>
 
   <main id="contenu">
-    <section class="hero wrap">
-      <div class="hero-text">
-        <p class="status">Disponible pour une alternance</p>
-        <h1 class="name">Babacar Djitte</h1>
-        <p class="intro">Étudiant en systèmes numériques à Paris. J'administre des parcs, je déploie des services avec Docker et j'ai construit une IA qui tourne entièrement en local.</p>
-        <div class="hero-cta">
-          <a href="projets.html" class="btn">Voir mes projets</a>
-          <a href="cv.pdf" class="btn btn-line" download="CV_Babacar_Djitte.pdf">Télécharger mon CV</a>
+    <div class="wrap">
+      <section class="slide cover" aria-labelledby="cover-name">
+        <p class="slide-head"><span>Portfolio</span><span class="yr">2026</span></p>
+        <div class="cover-grid">
+          <div class="cover-text">
+            <h1 class="name" id="cover-name">Babacar Djitte</h1>
+            <p class="role">Étudiant · Systèmes &amp; réseaux</p>
+            <p class="intro">Curieux, rigoureux et autonome. J'administre des parcs, je déploie des services avec Docker et j'ai construit une IA qui tourne entièrement en local.</p>
+            <p class="status">Disponible pour une alternance</p>
+            <div class="hero-cta">
+              <a href="projets.html" class="btn">Voir mes projets</a>
+              <a href="cv.pdf" class="btn btn-line" download="CV_Babacar_Djitte.pdf">Télécharger mon CV</a>
+            </div>
+            <p class="slashes" aria-hidden="true">Systèmes <i>/</i> Réseaux <i>/</i> Développement <i>/</i> IA</p>
+          </div>
+          <div class="cover-visual">
+            <img src="photo.jpg" alt="Portrait de Babacar Djitte" width="900" height="1200" fetchpriority="high">
+          </div>
         </div>
-      </div>
+      </section>
 
-      <figure class="live" aria-labelledby="live-cap">
-        <div class="live-head">
-          <span class="live-rec" aria-hidden="true"></span>
-          <span class="live-state" id="live-state">Transcription en local</span>
-          <span class="live-clock" aria-hidden="true">00:00</span>
-        </div>
-        <div class="wave" aria-hidden="true"></div>
-        <ol class="transcript">
-          <li><time>00:01</time><p>Bonjour, je m'appelle Babacar.</p></li>
-          <li><time>00:03</time><p>Je prépare un Bachelor en systèmes numériques à Paris.</p></li>
-          <li><time>00:07</time><p>En stage, j'ai créé l'outil qui écrit ce texte : Whisper écoute, Mistral rédige.</p></li>
-          <li><time>00:12</time><p>Tout tourne sur la machine. Aucune donnée ne part dans le cloud.</p></li>
+      <nav class="slide sommaire" aria-labelledby="sommaire-titre">
+        <p class="slide-head"><span><b>01</b>Sommaire</span></p>
+        <h2 id="sommaire-titre" class="slide-title">Au programme</h2>
+        <ol class="toc">
+          <li><a href="apropos.html"><i>02</i><b>Qui suis-je ?</b><span>Mon profil et ce que je cherche</span></a></li>
+          <li><a href="competences.html"><i>03</i><b>Mes compétences</b><span>Du réseau au code, jusqu'à l'IA</span></a></li>
+          <li><a href="parcours.html"><i>04</i><b>Mon parcours</b><span>Bachelor, stage, et la suite</span></a></li>
+          <li><a href="projets.html"><i>05</i><b>Mes projets</b><span>Trois projets, trois vrais besoins</span></a></li>
+          <li><a href="contact.html"><i>06</i><b>Restons en contact</b><span>E-mail, LinkedIn, CV</span></a></li>
         </ol>
-        <figcaption id="live-cap" class="live-foot">
-          <span>Démonstration de mon projet de stage</span>
-          <a href="projets.html">Voir le projet</a>
-        </figcaption>
-      </figure>
-    </section>
+      </nav>
 
-    <nav class="index wrap" aria-label="Pages du portfolio">
-      <a href="apropos.html"><b>À propos</b><span>Qui je suis et ce que je cherche</span></a>
-      <a href="competences.html"><b>Compétences</b><span>Du réseau au code, jusqu'à l'IA</span></a>
-      <a href="parcours.html"><b>Parcours</b><span>Bachelor, stage, et la suite</span></a>
-      <a href="projets.html"><b>Projets</b><span>Trois projets, trois vrais besoins</span></a>
-    </nav>
+      <section class="slide feature" aria-labelledby="feature-titre">
+        <p class="slide-head"><span><b>05</b>Projet à la une</span></p>
+        <div class="feature-grid">
+          <div class="feature-text">
+            <h2 id="feature-titre" class="slide-title">Une IA 100&nbsp;% locale qui rédige les comptes-rendus</h2>
+            <p>Une application web qui transcrit une réunion avec Whisper puis rédige le compte-rendu avec Mistral, sans envoyer une seule donnée dans le cloud. Livrée clé en main avec Docker.</p>
+            <p class="tech-label">Technologies utilisées</p>
+            <p class="tech">Python / FastAPI / React / Whisper / Mistral / Docker</p>
+            <a href="projets.html" class="btn btn-line">Voir le projet</a>
+          </div>
+
+          <figure class="live" aria-labelledby="live-cap">
+            <div class="live-head">
+              <span class="live-rec" aria-hidden="true"></span>
+              <span class="live-state" id="live-state">Transcription en local</span>
+              <span class="live-clock" aria-hidden="true">00:00</span>
+            </div>
+            <div class="wave" aria-hidden="true"></div>
+            <ol class="transcript">
+              <li><time>00:01</time><p>Bonjour, je m'appelle Babacar.</p></li>
+              <li><time>00:03</time><p>Je prépare un Bachelor en systèmes numériques à Paris.</p></li>
+              <li><time>00:07</time><p>En stage, j'ai créé l'outil qui écrit ce texte : Whisper écoute, Mistral rédige.</p></li>
+              <li><time>00:12</time><p>Tout tourne sur la machine. Aucune donnée ne part dans le cloud.</p></li>
+            </ol>
+            <figcaption id="live-cap" class="live-foot">Démonstration de mon projet de stage</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <section class="cta-band" aria-label="Contact">
+  <section class="merci" aria-label="Contact">
     <div class="wrap">
-      <p>Vous avez une alternance à proposer ?</p>
-      <a href="contact.html" class="cta-big">Parlons-en</a>
-      <p>Ou écrivez-moi directement : <a class="u" href="mailto:djittebabacar@yahoo.com">djittebabacar@yahoo.com</a></p>
+      <p class="merci-title">Merci</p>
+      <p class="merci-sub">pour votre attention</p>
+      <p class="merci-text">Vous avez une alternance à proposer ?</p>
+      <a href="contact.html" class="btn btn-light">Parlons-en</a>
+      <p class="merci-mail">Ou directement : <a class="u" href="mailto:djittebabacar@yahoo.com">djittebabacar@yahoo.com</a></p>
+      <p class="merci-words" aria-hidden="true">Apprendre · Créer · Évoluer</p>
     </div>
   </section>
 
@@ -96,6 +124,6 @@
       <nav aria-label="Liens"><a class="u" href="https://www.linkedin.com/in/babacar-djitte-8b0a7b388/" target="_blank" rel="noopener">LinkedIn</a><a class="u" href="cv.pdf" download="CV_Babacar_Djitte.pdf">CV (PDF)</a><a class="u" href="#" data-top>Haut de page</a></nav>
     </div>
   </footer>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

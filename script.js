@@ -129,4 +129,4 @@ if (!reduceMotion) {
 }
 
 // ===== Année automatique =====
-document.querySelectorAll("#year").forEach(el => { el.textContent = new Date().getFullYear(); });
+document.querySelectorAll("#year, .yr").forEach(el => { el.textContent = new Date().getFullYear(); });
