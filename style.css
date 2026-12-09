@@ -139,7 +139,7 @@ main { padding-top: clamp(20px, 4vw, 44px); }
 .term-bar span:nth-child(2) { background: #d8c2a0; }
 .term-bar span:nth-child(3) { background: #8f9a6e; }
 .term-bar b { margin-left: 10px; font-family: var(--mono); font-size: .74rem; font-weight: 400; color: #b9ad9c; }
-.term-body { margin: 0; padding: 20px 22px 24px; font-family: var(--mono); font-size: clamp(.72rem, 1.05vw, .86rem); line-height: 1.75; white-space: pre; overflow-x: auto; }
+.term-body { margin: 0; padding: 20px 22px 24px; font-family: var(--mono); font-size: clamp(.72rem, 1.05vw, .86rem); line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
 .term-body .p { color: var(--sand); }
 .term-body .k { color: #9d9283; }
 .term-body .ok { color: #a9b88a; }
