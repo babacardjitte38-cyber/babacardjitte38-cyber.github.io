@@ -30,10 +30,6 @@ document.querySelectorAll("[data-top]").forEach(a =>
   a.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); })
 );
 
-// ===== Câbles : rayures du câble Contact une fois branchés =====
-const patch = document.querySelector(".patch");
-if (patch) setTimeout(() => patch.classList.add("loaded"), reduceMotion ? 0 : 2000);
-
 // ===== Filtre des projets =====
 const filterBtns = document.querySelectorAll(".filters button");
 filterBtns.forEach(btn =>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#eceee9">
+  <meta name="theme-color" content="#f5f5f7">
   <title>Babacar Djitte — Portfolio</title>
   <meta name="description" content="Portfolio de Babacar Djitte, étudiant en Bachelor Sciences du Système Numérique à Paris : systèmes &amp; réseaux, développement, IA. À la recherche d'une alternance.">
   <meta property="og:type" content="website">
@@ -17,9 +17,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -54,22 +51,11 @@
         </div>
       </div>
 
-      <nav class="patch" aria-label="Pages du portfolio">
-        <p class="patch-caption">Chaque page a la couleur d'un fil du câble Ethernet. Branchez-vous sur l'une d'elles.</p>
-        <div class="panel">
-          <a class="jack" href="apropos.html" data-w="a"><span class="jack-label">À propos</span><span class="jack-port"></span><span class="jack-led"></span><span class="jack-boot" style="--c:var(--orange)"></span></a>
-          <a class="jack" href="competences.html" data-w="c"><span class="jack-label">Compé&shy;tences</span><span class="jack-port"></span><span class="jack-led"></span><span class="jack-boot" style="--c:var(--green)"></span></a>
-          <a class="jack" href="parcours.html" data-w="p"><span class="jack-label">Parcours</span><span class="jack-port"></span><span class="jack-led"></span><span class="jack-boot" style="--c:var(--blue)"></span></a>
-          <a class="jack" href="projets.html" data-w="r"><span class="jack-label">Projets</span><span class="jack-port"></span><span class="jack-led"></span><span class="jack-boot" style="--c:var(--brown)"></span></a>
-          <a class="jack" href="contact.html" data-w="k"><span class="jack-label">Contact</span><span class="jack-port"></span><span class="jack-led"></span><span class="jack-boot striped" style="--c:"></span></a>
-        </div>
-        <svg class="cables" viewBox="0 0 500 330" preserveAspectRatio="none" aria-hidden="true">
-            <g class="cable c-a"><path class="shade" d="M50 0 V30 C50 150 30 230 8 330" pathLength="1"/><path class="core" d="M50 0 V30 C50 150 30 230 8 330" pathLength="1"/></g>
-            <g class="cable c-c"><path class="shade" d="M150 0 V30 C150 180 90 250 40 330" pathLength="1"/><path class="core" d="M150 0 V30 C150 180 90 250 40 330" pathLength="1"/></g>
-            <g class="cable c-p"><path class="shade" d="M250 0 V30 C250 200 150 270 74 330" pathLength="1"/><path class="core" d="M250 0 V30 C250 200 150 270 74 330" pathLength="1"/></g>
-            <g class="cable c-r"><path class="shade" d="M350 0 V30 C350 215 210 285 108 330" pathLength="1"/><path class="core" d="M350 0 V30 C350 215 210 285 108 330" pathLength="1"/></g>
-            <g class="cable c-k"><path class="shade" d="M450 0 V30 C450 230 270 300 142 330" pathLength="1"/><path class="core" d="M450 0 V30 C450 230 270 300 142 330" pathLength="1"/><path class="stripe" d="M450 0 V30 C450 230 270 300 142 330"/></g>
-        </svg>
+      <nav class="tiles" aria-label="Pages du portfolio">
+        <a class="tile tile-a" href="apropos.html"><small>Qui je suis</small><b>À propos</b><span class="tile-go" aria-hidden="true">→</span></a>
+        <a class="tile tile-c" href="competences.html"><small>Réseau, code, IA</small><b>Compétences</b><span class="tile-go" aria-hidden="true">→</span></a>
+        <a class="tile tile-p" href="parcours.html"><small>Bachelor et stage</small><b>Parcours</b><span class="tile-go" aria-hidden="true">→</span></a>
+        <a class="tile tile-r" href="projets.html"><small>Stage et école</small><b>Projets</b><span class="tile-go" aria-hidden="true">→</span></a>
       </nav>
     </section>
 
