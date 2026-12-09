@@ -3,34 +3,62 @@
 // =========================================================
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ===== Menu mobile =====
-const toggle = document.querySelector(".nav-toggle");
-const links = document.querySelector(".nav-links");
-const setMenu = open => {
-  if (!toggle || !links) return;
-  links.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", open);
-  toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-};
-if (toggle && links) {
-  toggle.addEventListener("click", () => setMenu(!links.classList.contains("open")));
-  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-  window.addEventListener("resize", () => { if (window.innerWidth > 900) setMenu(false); });
+// ===== Traceroute : les sauts apparaissent un par un, puis le paquet suit la lecture =====
+const trace = document.querySelector(".trace");
+if (trace) {
+  const hops = [...trace.querySelectorAll("li")];
+  const links = hops.map(li => li.querySelector("a"));
+  const packet = trace.querySelector(".packet");
+  const list = trace.querySelector("ol");
+
+  const movePacket = a => {
+    if (!packet || !a) return;
+    const li = a.parentElement;
+    const y = list.offsetTop + li.offsetTop + li.offsetHeight / 2 - packet.offsetHeight / 2;
+    packet.style.setProperty("--y", y + "px");
+  };
+  const setActive = id => {
+    links.forEach(a => {
+      const on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", on);
+      if (on) { a.setAttribute("aria-current", "true"); movePacket(a); }
+      else a.removeAttribute("aria-current");
+    });
+  };
+
+  // Section courante : celle qui traverse le tiers haut de l'écran
+  const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const io = new IntersectionObserver(entries => {
+    if (atBottom()) { setActive(sections[sections.length - 1].id); return; }
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: "-30% 0px -65% 0px" });
+  sections.forEach(s => io.observe(s));
+  // En bas de page, la dernière section (courte) n'atteint jamais la zone : on l'active quand même
+  window.addEventListener("scroll", () => {
+    if (atBottom()) setActive(sections[sections.length - 1].id);
+  }, { passive: true });
+  window.addEventListener("resize", () => movePacket(trace.querySelector("a.active")));
+
+  // Apparition des sauts, comme une vraie trace qui répond
+  const start = () => {
+    const current = trace.querySelector("a.active");
+    if (current) movePacket(current); else setActive(sections[0].id);
+    trace.classList.add("ready");
+  };
+  if (reduceMotion) { hops.forEach(li => li.classList.add("up")); start(); }
+  else {
+    hops.forEach((li, i) => {
+      const em = li.querySelector("em");
+      const value = em.textContent;
+      em.textContent = "* * *";
+      setTimeout(() => { li.classList.add("up"); setTimeout(() => { em.textContent = value; }, 220); }, 300 + i * 230);
+    });
+    setTimeout(start, 300 + hops.length * 230 + 250);
+  }
 }
 
-// ===== Bordure de la barre de nav au défilement =====
-const nav = document.querySelector(".nav");
-const onScroll = () => nav && nav.classList.toggle("scrolled", window.scrollY > 10);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-// ===== « Haut de page » =====
-document.querySelectorAll("[data-top]").forEach(a =>
-  a.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); })
-);
-
-// ===== Accueil : transcription en direct =====
+// ===== Projet de stage : transcription en direct =====
 // L'onde « écoute », puis chaque phrase s'écrit mot à mot à son horodatage,
 // comme dans l'outil de transcription construit en stage.
 const live = document.querySelector(".live");
@@ -103,30 +131,5 @@ if (live) {
   }
 }
 
-// ===== Filtre des projets =====
-const filterBtns = document.querySelectorAll(".filters button");
-filterBtns.forEach(btn =>
-  btn.addEventListener("click", () => {
-    filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-    const f = btn.dataset.filter;
-    document.querySelectorAll(".project").forEach(p => p.classList.toggle("hidden", f !== "all" && p.dataset.cat !== f));
-  })
-);
-
-// ===== Transition douce entre les pages =====
-if (!reduceMotion) {
-  document.querySelectorAll("a[href$='.html']").forEach(a => {
-    a.addEventListener("click", e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
-      e.preventDefault();
-      document.body.classList.add("leaving");
-      setTimeout(() => { window.location.href = a.getAttribute("href"); }, 200);
-    });
-  });
-  window.addEventListener("pageshow", e => { if (e.persisted) document.body.classList.remove("leaving"); });
-}
-
 // ===== Année automatique =====
-document.querySelectorAll("#year, .yr").forEach(el => { el.textContent = new Date().getFullYear(); });
+document.querySelectorAll(".yr").forEach(el => { el.textContent = new Date().getFullYear(); });
