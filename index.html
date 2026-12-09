@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#16183a">
   <title>Babacar Djitte — Portfolio</title>
   <meta name="description" content="Portfolio de Babacar Djitte, étudiant en Bachelor Sciences du Système Numérique à Paris : systèmes &amp; réseaux, développement, IA. À la recherche d'une alternance.">
   <meta property="og:type" content="website">
@@ -17,6 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -41,60 +44,42 @@
 
   <main id="contenu">
     <section class="hero wrap">
-      <div>
+      <div class="hero-text">
         <p class="status">Disponible pour une alternance</p>
-        <h1 class="name"><span>Babacar</span><span>Djitte</span></h1>
-        <p class="intro">Étudiant en <strong>systèmes numériques</strong> à Paris. J'administre des parcs, je déploie des services avec Docker et j'ai construit une IA qui tourne entièrement en local.</p>
+        <h1 class="name">Babacar Djitte</h1>
+        <p class="intro">Étudiant en systèmes numériques à Paris. J'administre des parcs, je déploie des services avec Docker et j'ai construit une IA qui tourne entièrement en local.</p>
         <div class="hero-cta">
           <a href="projets.html" class="btn">Voir mes projets</a>
           <a href="cv.pdf" class="btn btn-line" download="CV_Babacar_Djitte.pdf">Télécharger mon CV</a>
         </div>
       </div>
 
-      <nav class="tiles" aria-label="Pages du portfolio">
-        <a class="tile tile-a" href="apropos.html"><small>Qui je suis</small><b>À propos</b><span class="tile-go" aria-hidden="true">→</span></a>
-        <a class="tile tile-c" href="competences.html"><small>Réseau, code, IA</small><b>Compétences</b><span class="tile-go" aria-hidden="true">→</span></a>
-        <a class="tile tile-p" href="parcours.html"><small>Bachelor et stage</small><b>Parcours</b><span class="tile-go" aria-hidden="true">→</span></a>
-        <a class="tile tile-r" href="projets.html"><small>Stage et école</small><b>Projets</b><span class="tile-go" aria-hidden="true">→</span></a>
-      </nav>
+      <figure class="live" aria-labelledby="live-cap">
+        <div class="live-head">
+          <span class="live-rec" aria-hidden="true"></span>
+          <span class="live-state" id="live-state">Transcription en local</span>
+          <span class="live-clock" aria-hidden="true">00:00</span>
+        </div>
+        <div class="wave" aria-hidden="true"></div>
+        <ol class="transcript">
+          <li><time>00:01</time><p>Bonjour, je m'appelle Babacar.</p></li>
+          <li><time>00:03</time><p>Je prépare un Bachelor en systèmes numériques à Paris.</p></li>
+          <li><time>00:07</time><p>En stage, j'ai créé l'outil qui écrit ce texte : Whisper écoute, Mistral rédige.</p></li>
+          <li><time>00:12</time><p>Tout tourne sur la machine. Aucune donnée ne part dans le cloud.</p></li>
+        </ol>
+        <figcaption id="live-cap" class="live-foot">
+          <span>Démonstration de mon projet de stage</span>
+          <a href="projets.html">Voir le projet</a>
+        </figcaption>
+      </figure>
     </section>
 
-    <section class="wrap" aria-label="Projet à la une">
-      <a href="projets.html" class="feature">
-        <div class="feature-visual">
-          <svg viewBox="0 0 400 240" role="img" aria-label="Onde sonore transformée en compte-rendu écrit">
-            <g fill="#e2661a">
-              <rect x="30" y="111" width="4" height="18" rx="2"/><rect x="38" y="103" width="4" height="34" rx="2"/>
-              <rect x="46" y="94" width="4" height="52" rx="2"/><rect x="54" y="106" width="4" height="28" rx="2"/>
-              <rect x="62" y="85" width="4" height="70" rx="2"/><rect x="70" y="72" width="4" height="96" rx="2"/>
-              <rect x="78" y="90" width="4" height="60" rx="2"/><rect x="86" y="100" width="4" height="40" rx="2"/>
-              <rect x="94" y="79" width="4" height="82" rx="2"/><rect x="102" y="65" width="4" height="110" rx="2"/>
-              <rect x="110" y="83" width="4" height="74" rx="2"/><rect x="118" y="96" width="4" height="48" rx="2"/>
-              <rect x="126" y="75" width="4" height="90" rx="2"/><rect x="134" y="91" width="4" height="58" rx="2"/>
-              <rect x="142" y="102" width="4" height="36" rx="2"/><rect x="150" y="88" width="4" height="64" rx="2"/>
-              <rect x="158" y="98" width="4" height="44" rx="2"/><rect x="166" y="107" width="4" height="26" rx="2"/>
-              <rect x="174" y="100" width="4" height="40" rx="2"/><rect x="182" y="110" width="4" height="20" rx="2"/>
-            </g>
-            <path d="M200 120h30m-8-7 8 7-8 7" fill="none" stroke="#5b6573" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="244" y="52" width="120" height="136" rx="10" fill="#fafbf8"/>
-            <rect x="260" y="70" width="58" height="9" rx="4.5" fill="#1a2230"/>
-            <g fill="#c9cec6">
-              <rect x="260" y="92" width="88" height="5" rx="2.5"/><rect x="260" y="104" width="76" height="5" rx="2.5"/>
-              <rect x="260" y="116" width="88" height="5" rx="2.5"/><rect x="260" y="128" width="58" height="5" rx="2.5"/>
-            </g>
-            <rect x="260" y="150" width="44" height="16" rx="8" fill="#e2661a"/>
-            <path d="M362 34l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#e2661a"/>
-          </svg>
-        </div>
-        <div class="feature-body">
-          <p class="feature-tag">Projet de stage</p>
-          <h2>Une IA 100&nbsp;% locale qui transforme une réunion en compte-rendu.</h2>
-          <p>Transcription avec Whisper, rédaction avec Mistral, sans envoyer une seule donnée dans le cloud. Livrée clé en main avec Docker.</p>
-          <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>Whisper</li><li>Mistral</li><li>Docker</li></ul>
-          <span class="btn">Voir le projet</span>
-        </div>
-      </a>
-    </section>
+    <nav class="index wrap" aria-label="Pages du portfolio">
+      <a href="apropos.html"><b>À propos</b><span>Qui je suis et ce que je cherche</span></a>
+      <a href="competences.html"><b>Compétences</b><span>Du réseau au code, jusqu'à l'IA</span></a>
+      <a href="parcours.html"><b>Parcours</b><span>Bachelor, stage, et la suite</span></a>
+      <a href="projets.html"><b>Projets</b><span>Trois projets, trois vrais besoins</span></a>
+    </nav>
   </main>
 
   <section class="cta-band" aria-label="Contact">
