@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -59,7 +59,18 @@
             <p class="slashes" aria-hidden="true">Systèmes <i>/</i> Réseaux <i>/</i> Développement <i>/</i> IA</p>
           </div>
           <div class="cover-visual">
-            <img src="photo.jpg" alt="Portrait de Babacar Djitte" width="900" height="1200" fetchpriority="high">
+            <figure class="term" aria-label="Terminal : présentation et services Docker en marche">
+              <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><b>babacar@portfolio : ~</b></div>
+<pre class="term-body"><span class="p">$</span> whoami
+Babacar Djitte, étudiant systèmes &amp; réseaux
+<span class="p">$</span> docker compose ps
+<span class="k">NAME          STATUS</span>
+whisper-api   <span class="ok">Up (healthy)</span>
+mistral       <span class="ok">Up (healthy)</span>
+frontend      <span class="ok">Up</span>
+<span class="p">$</span> ping alternance<span class="caret" aria-hidden="true"></span></pre>
+            </figure>
+            <p class="term-badge"><span aria-hidden="true"></span><b>3/3</b> services en ligne</p>
           </div>
         </div>
       </section>
@@ -124,6 +135,6 @@
       <nav aria-label="Liens"><a class="u" href="https://www.linkedin.com/in/babacar-djitte-8b0a7b388/" target="_blank" rel="noopener">LinkedIn</a><a class="u" href="cv.pdf" download="CV_Babacar_Djitte.pdf">CV (PDF)</a><a class="u" href="#" data-top>Haut de page</a></nav>
     </div>
   </footer>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
