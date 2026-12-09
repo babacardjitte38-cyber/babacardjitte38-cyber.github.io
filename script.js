@@ -131,5 +131,133 @@ if (live) {
   }
 }
 
+// ===== Terminal interactif =====
+const term = document.querySelector(".term");
+const termOpen = document.querySelector(".term-open");
+if (term && termOpen && typeof term.showModal === "function") {
+  const out = term.querySelector(".term-out");
+  const form = term.querySelector(".term-line");
+  const input = term.querySelector("#term-in");
+  const history = [];
+  let hIndex = 0;
+  let greeted = false;
+
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const print = (html, cls) => { const p = document.createElement("p"); if (cls) p.className = cls; p.innerHTML = html; out.append(p); out.scrollTop = out.scrollHeight; };
+  const text = sel => [...document.querySelectorAll(sel)].map(el => el.textContent.replace(/\s+/g, " ").trim());
+
+  const sections = {
+    "a-propos": "À propos", "apropos": "À propos", "competences": "Compétences",
+    "parcours": "Parcours", "projets": "Projets", "contact": "Contact"
+  };
+  const go = id => {
+    const target = document.getElementById(id === "apropos" ? "a-propos" : id);
+    if (!target) return false;
+    term.close();
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    return true;
+  };
+
+  const commands = {
+    help: () => {
+      [["whoami", "qui je suis"], ["ls", "les sections du portfolio"], ["cd &lt;section&gt;", "aller à une section"],
+       ["competences", "mes compétences"], ["projets", "mes projets"], ["parcours", "ma formation et mon stage"],
+       ["contact", "me joindre"], ["cv", "télécharger mon CV"], ["ping babacar", "vérifier ma disponibilité"],
+       ["clear", "effacer l'écran"], ["exit", "fermer le terminal"]]
+        .forEach(([c, d]) => print(`<span class="ok">${c.padEnd(16)}</span><span class="dim">${d}</span>`));
+    },
+    whoami: () => {
+      print(`<span class="hl">Babacar Djitte</span>`);
+      print(esc(document.querySelector(".role").textContent));
+      print(esc(document.querySelector(".pitch").textContent), "dim");
+    },
+    ls: () => print(Object.keys(sections).filter(k => k !== "apropos").map(k => `<span class="ok">${k}/</span>`).join("  ")),
+    cd: arg => {
+      const k = norm(arg || "").replace(/\/$/, "").replace(/^\.\//, "");
+      if (!k || k === "~") { term.close(); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); return; }
+      if (!(k in sections) || !go(k)) print(`cd : ${esc(arg)} : section introuvable. Tapez <span class="ok">ls</span>.`);
+    },
+    competences: () => document.querySelectorAll(".skill").forEach(sk => {
+      print(`<span class="hl">${esc(sk.querySelector("h3").textContent)}</span>`);
+      print("  " + esc([...sk.querySelectorAll(".tags li")].map(li => li.textContent).join(", ")), "dim");
+    }),
+    projets: () => document.querySelectorAll(".project").forEach((pr, i) => {
+      print(`<span class="ok">[${i + 1}]</span> <span class="hl">${esc(pr.querySelector("h3").textContent)}</span>`);
+      print("    " + esc([...pr.querySelectorAll(".tags li")].map(li => li.textContent).join(", ")), "dim");
+    }),
+    parcours: () => document.querySelectorAll(".timeline > li").forEach(li => {
+      print(`<span class="ok">${esc(li.querySelector(".tl-date").textContent)}</span>  ${esc((h => { h.querySelector(".now")?.remove(); return h.textContent.replace(/\s+/g, " ").trim(); })(li.querySelector("h3").cloneNode(true)))}`);
+      print("    " + esc(li.querySelector(".tl-where").textContent), "dim");
+    }),
+    contact: () => {
+      print(`e-mail    <a href="mailto:djittebabacar@yahoo.com">djittebabacar@yahoo.com</a>`);
+      print(`linkedin  <a href="https://www.linkedin.com/in/babacar-djitte-8b0a7b388/" target="_blank" rel="noopener">babacar-djitte</a>`);
+    },
+    cv: () => print(`<a href="cv.pdf" download="CV_Babacar_Djitte.pdf">CV_Babacar_Djitte.pdf</a> <span class="dim">(cliquez pour télécharger)</span>`),
+    ping: arg => {
+      const host = esc(arg || "babacar");
+      print(`PING ${host} : 56 octets de données`);
+      [0.42, 0.39, 0.44].forEach((t, i) => setTimeout(() => print(`64 octets depuis ${host} : seq=${i + 1} temps=${t} ms`, "dim"), 260 * (i + 1)));
+      setTimeout(() => print(`<span class="ok">3 paquets envoyés, 3 reçus, 0 % de perte.</span> ${host === "babacar" ? `<span class="hl">Disponible pour une alternance.</span>` : ""}`), 1000);
+    },
+    traceroute: () => document.querySelectorAll(".trace li a").forEach(a => print(`${a.querySelector("i").textContent}  ${a.querySelector("b").textContent.padEnd(14)}<span class="dim">${a.querySelector("em").textContent}</span>`)),
+    date: () => print(new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "short" })),
+    clear: () => { out.innerHTML = ""; },
+    exit: () => term.close(),
+    sudo: () => print(`Permission refusée. Pour me recruter, essayez plutôt <span class="ok">contact</span>.`)
+  };
+  commands["a-propos"] = commands.apropos = () => go("a-propos");
+  commands.man = commands.help;
+  commands.pwd = () => print("/home/babacar/portfolio");
+  const names = Object.keys(commands).concat(Object.keys(sections).map(k => "cd " + k)).sort();
+
+  const run = raw => {
+    const line = raw.trim();
+    print(esc(line), "cmd");
+    if (!line) return;
+    history.push(line); hIndex = history.length;
+    const [name, ...rest] = line.split(/\s+/);
+    const fn = commands[norm(name)];
+    if (fn) fn(rest.join(" "));
+    else print(`${esc(name)} : commande introuvable. Tapez <span class="ok">help</span>.`);
+  };
+
+  const open = () => {
+    if (term.open) return;
+    term.showModal();
+    if (!greeted) {
+      greeted = true;
+      print(`Bienvenue sur le portfolio de <span class="hl">Babacar Djitte</span>.`);
+      print(`Tapez <span class="ok">help</span> pour voir les commandes. <span class="dim">Tab complète, ↑ ↓ rappellent l'historique.</span>`, "dim");
+    }
+    input.focus();
+  };
+
+  termOpen.addEventListener("click", open);
+  term.querySelector(".term-close").addEventListener("click", () => term.close());
+  term.addEventListener("click", e => { if (e.target === term) term.close(); });
+  term.addEventListener("close", () => termOpen.focus({ preventScroll: true }));
+  form.addEventListener("submit", e => { e.preventDefault(); run(input.value); input.value = ""; });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" && history.length) { e.preventDefault(); hIndex = Math.max(0, hIndex - 1); input.value = history[hIndex]; }
+    else if (e.key === "ArrowDown" && history.length) { e.preventDefault(); hIndex = Math.min(history.length, hIndex + 1); input.value = history[hIndex] || ""; }
+    else if (e.key === "Tab") {
+      e.preventDefault();
+      const v = input.value.toLowerCase();
+      const match = names.filter(n => n.startsWith(v));
+      if (match.length === 1) input.value = match[0] + " ";
+      else if (match.length > 1 && v) print(match.join("  "), "dim");
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+    e.preventDefault();
+    open();
+  });
+}
+
 // ===== Année automatique =====
 document.querySelectorAll(".yr").forEach(el => { el.textContent = new Date().getFullYear(); });

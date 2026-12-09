@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -45,6 +45,7 @@
           <li><a href="#contact"><i>5</i><b>Contact</b><em>4.12 ms</em></a></li>
         </ol>
         <span class="packet" aria-hidden="true"></span>
+        <button class="term-open" type="button" aria-haspopup="dialog" aria-label="Ouvrir le terminal (raccourci : /)"><span class="term-prompt">$</span><span class="term-hint">taper une commande</span><kbd>/</kbd></button>
       </nav>
 
       <ul class="side-links">
@@ -135,6 +136,11 @@
               <p class="project-meta"><span>Stage</span><span>Full-stack et IA</span></p>
               <h3>Transcription audio et comptes-rendus par IA</h3>
             </header>
+            <figure class="shot">
+              <div class="shot-bar" aria-hidden="true"><em>localhost:5173</em></div>
+              <img src="captures/app-rapports.webp" width="1600" height="767" loading="lazy" decoding="async" alt="Page d'accueil de l'application : deux choix, importer un enregistrement ou démarrer une séance en direct, et le nombre de mots rédigés.">
+              <figcaption>L'application livrée en stage : on importe un enregistrement, ou on parle et le texte s'écrit en direct.</figcaption>
+            </figure>
             <figure class="live" aria-labelledby="live-cap">
             <div class="live-head">
               <span class="live-rec" aria-hidden="true"></span>
@@ -270,6 +276,12 @@
       </footer>
     </main>
   </div>
-  <script src="script.js?v=8"></script>
+  <dialog class="term" aria-label="Terminal">
+    <div class="term-bar"><span>babacar@portfolio:~</span><button type="button" class="term-close" aria-label="Fermer le terminal">Échap</button></div>
+    <div class="term-out" role="log" aria-live="polite"></div>
+    <form class="term-line" autocomplete="off"><label for="term-in">$</label><input id="term-in" name="cmd" spellcheck="false" autocapitalize="off" enterkeyhint="send" aria-label="Commande"></form>
+  </dialog>
+
+  <script src="script.js?v=9"></script>
 </body>
 </html>

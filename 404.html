@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082a2f">
+  <meta name="robots" content="noindex">
+  <title>Page introuvable — Babacar Djitte</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=9">
+  <style>
+    .lost { min-height: 100dvh; display: grid; place-content: center; gap: 22px; padding: var(--gutter); max-width: 640px; margin-inline: auto; }
+    .lost h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
+    .lost pre { margin: 0; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--tile); font: .88rem/1.7 var(--mono); color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .lost pre b { font-weight: 400; color: var(--aqua); }
+    .lost pre strong { font-weight: 400; color: var(--yellow); }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <pre><b>$</b> traceroute <span id="path">cette-page</span>
+ 1  babacardjitte38-cyber.github.io   0.42 ms
+ 2  * * *
+ 3  * * *
+<strong>Destination injoignable : cette page n'existe pas.</strong></pre>
+    <h1>Page introuvable</h1>
+    <p>L'adresse a peut-être changé : tout le portfolio tient maintenant sur une seule page.</p>
+    <p><a class="btn" href="/">Revenir au portfolio</a></p>
+  </main>
+  <script>
+    const p = decodeURIComponent(location.pathname.replace(/^\//, "")) || "cette-page";
+    document.getElementById("path").textContent = p.slice(0, 60);
+  </script>
+</body>
+</html>
